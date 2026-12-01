@@ -25,24 +25,28 @@ ZILLAIQ_API_BASE_URL = os.getenv(
 
 weights_by_regime = {
     "stable_risk_on": {
-        "trend": 1.0,
+        "etf-adaptive-rotation": 1.0,
+        "trend": 0.0,
         "etf-trend-regime-fragile": 0.0,
         "etf-trend-regime-vol-shock": 0.0,
         "etf-trend-regime-crisis": 0.0,
     },
     "fragile": {
-        "trend": 1.0,
+        "etf-adaptive-rotation": 1.0,
+        "trend": 0.0,
         "etf-trend-regime-fragile": 0.0,
         "etf-trend-regime-vol-shock": 0.0,
         "etf-trend-regime-crisis": 0.0,
     },
     "vol_shock": {
-        "trend": 1.0,
+        "etf-adaptive-rotation": 1.0,
+        "trend": 0.0,
         "etf-trend-regime-fragile": 0.0,
         "etf-trend-regime-vol-shock": 0.0,
         "etf-trend-regime-crisis": 0.0,
     },
     "crisis": {
+        "etf-adaptive-rotation": 1.0,
         "trend": 0.0,
         "etf-trend-regime-fragile": 0.0,
         "etf-trend-regime-vol-shock": 0.0,
@@ -54,8 +58,10 @@ remote_files = (
     # "etf-trend-regime-fragile.json",
     # "etf-trend-regime-crisis.json",
     # "etf-trend-regime-vol-shock.json",
-    "etf-trend-rp-vt.json",
+    # "etf-trend-rp-vt.json",
+    "etf-adaptive-rotation.json",
 )
+
 today = datetime.now().date().isoformat()
 
 output_path = Path("./strategy_targets")
