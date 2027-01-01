@@ -317,7 +317,10 @@ def build_strategy_allocations(
         if not trade_today and liquidate_when_inactive:
             continue
 
-        capital_requested = float(payload.get("capital_requested", 1.0) or 1.0)
+        try:
+            capital_requested = float(payload.get("capital_requested", 1.0))
+        except (TypeError, ValueError):
+            capital_requested = 1.0
         strategy_weight = regime_weight * capital_requested * equity_fraction
         positions = []
 
